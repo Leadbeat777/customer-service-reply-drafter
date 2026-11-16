@@ -1,0 +1,272 @@
+:root {
+  --ink: #26352f;
+  --muted: #64736c;
+  --green: #245c43;
+  --green-dark: #194733;
+  --green-pale: #eaf3ed;
+  --line: #e1e9e3;
+  --paper: #ffffff;
+  --background: #f5f8f5;
+  --gold: #efc76a;
+  --danger: #a13932;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.site-header {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7vw;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  font-size: 14px;
+}
+
+.header-note,
+.privacy-note,
+.disclaimer {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.page-content {
+  width: min(100% - 36px, 760px);
+  margin: 58px auto 42px;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+
+.intro > p:last-child {
+  max-width: 610px;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.draft-card,
+.reply-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 8px 26px rgb(38 53 47 / 5%);
+}
+
+.draft-card {
+  padding: 26px;
+}
+
+label {
+  display: block;
+  margin: 22px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid #d6e0d8;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+textarea::placeholder {
+  color: #8a9790;
+}
+
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.privacy-note {
+  max-width: 350px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--green-dark);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status-message {
+  min-height: 20px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-message.success {
+  color: var(--green-dark);
+}
+
+.status-message.error {
+  color: var(--danger);
+}
+
+.reply-card {
+  margin-top: 22px;
+  padding: 24px 26px;
+}
+
+.reply-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.review-label {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reply-text {
+  margin: 20px 0 0;
+  padding: 16px;
+  border-left: 3px solid var(--gold);
+  border-radius: 4px 10px 10px 4px;
+  background: #fafbf9;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.disclaimer {
+  margin: 15px 2px 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 580px) {
+  .site-header {
+    padding: 0 18px;
+  }
+
+  .page-content {
+    margin-top: 35px;
+  }
+
+  .draft-card,
+  .reply-card {
+    padding: 20px;
+  }
+
+  .form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .privacy-note {
+    max-width: none;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .reply-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Turn a customer complaint into a polite, professional reply draft in seconds.">
+    <title>Customer Reply Drafter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Customer Reply Drafter home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Reply Desk</span>
+      </a>
+      <span class="header-note">Better replies, less time</span>
+    </header>
+
+    <main class="page-content">
+      <section class="intro">
+        <p class="eyebrow">CUSTOMER CARE FOR SMALL BUSINESSES</p>
+        <h1>Respond with care.</h1>
+        <p>Paste a customer complaint and get a calm, professional reply draft with a clear next step.</p>
+      </section>
+
+      <section class="draft-card" aria-labelledby="form-heading">
+        <p class="eyebrow">NEW REPLY</p>
+        <h2 id="form-heading">What happened?</h2>
+        <form id="complaint-form">
+          <label for="complaint">Customer complaint</label>
+          <textarea
+            id="complaint"
+            name="complaint"
+            maxlength="5000"
+            placeholder="Paste the message here..."
+            required
+          ></textarea>
+          <div class="form-footer">
+            <p class="privacy-note">Avoid including payment details or other sensitive personal information.</p>
+            <button id="generate-button" type="submit">Generate Reply</button>
+          </div>
+        </form>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="reply-section" class="reply-card" aria-labelledby="reply-heading" hidden>
+        <div class="reply-heading">
+          <div>
+            <p class="eyebrow">YOUR DRAFT</p>
+            <h2 id="reply-heading">Suggested response</h2>
+          </div>
+          <span class="review-label">Review before sending</span>
+        </div>
+        <p id="reply-text" class="reply-text"></p>
+      </section>
+
+      <p class="disclaimer">This tool creates a draft, not a sent message. Check the details and adjust it to match your business policy before replying.</p>
+    </main>
+  </body>
+</html>
