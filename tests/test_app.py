@@ -11,6 +11,13 @@ class ReplyDraftTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_home_page_has_one_complaint_box_and_generate_button(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data.count(b"<textarea"), 1)
+        self.assertEqual(response.data.count(b"<button"), 1)
+        self.assertIn(b"Generate Reply", response.data)
+
     def test_generates_drafts_for_three_complaint_types(self):
         cases = [
             (
