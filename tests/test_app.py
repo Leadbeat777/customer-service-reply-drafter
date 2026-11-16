@@ -34,11 +34,11 @@ class ReplyDraftTests(unittest.TestCase):
             ),
         ]
         provider_responses = [
-            BytesIO(json.dumps({"choices": [{"message": {"content": reply}}]}).encode())
+            BytesIO(json.dumps({"content": [{"type": "text", "text": reply}]}).encode())
             for _, reply in cases
         ]
 
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}), patch(
+        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test-key"}), patch(
             "app.urllib.request.urlopen", side_effect=provider_responses
         ) as provider_call:
             for complaint, expected_reply in cases:
@@ -47,16 +47,21 @@ class ReplyDraftTests(unittest.TestCase):
                     self.assertEqual(response.status_code, 200)
                     self.assertEqual(response.get_json()["reply"], expected_reply)
 
-        first_payload = json.loads(provider_call.call_args_list[0].args[0].data)
-        self.assertIn("Do not blame", first_payload["messages"][0]["content"])
-        self.assertIn("Do not invent actions", first_payload["messages"][0]["content"])
+        first_request = provider_call.call_args_list[0].args[0]
+        first_payload = json.loads(first_request.data)
+        self.assertEqual(first_request.full_url, "https://api.anthropic.com/v1/messages")
+        self.assertIn("Do not blame", first_payload["system"])
+        self.assertIn("Do not invent actions", first_payload["system"])
+        for call, (complaint, _) in zip(provider_call.call_args_list, cases):
+            payload = json.loads(call.args[0].data)
+            self.assertEqual(payload["messages"][0]["content"], complaint)
 
     def test_rejects_empty_complaint(self):
         response = self.client.post("/api/reply", json={"complaint": "  "})
         self.assertEqual(response.status_code, 400)
 
     def test_requires_provider_key(self):
-        with patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
+        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             response = self.client.post(
                 "/api/reply",
                 json={"complaint": "My delivery never arrived."},

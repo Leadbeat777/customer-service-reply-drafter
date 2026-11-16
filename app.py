@@ -40,23 +40,23 @@ def generate_reply():
     if len(complaint) > MAX_COMPLAINT_LENGTH:
         return jsonify(error=f"Please keep the complaint under {MAX_COMPLAINT_LENGTH} characters."), 400
 
-    api_key = os.environ.get("OPENAI_API_KEY")
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         return jsonify(error="Reply generation is not configured yet. Please try again later."), 503
 
     payload = {
-        "model": os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
+        "model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5-20251001"),
+        "max_tokens": 300,
         "temperature": 0.3,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": complaint},
-        ],
+        "system": SYSTEM_PROMPT,
+        "messages": [{"role": "user", "content": complaint}],
     }
     provider_request = urllib.request.Request(
-        "https://api.openai.com/v1/chat/completions",
+        "https://api.anthropic.com/v1/messages",
         data=json.dumps(payload).encode("utf-8"),
         headers={
-            "Authorization": f"Bearer {api_key}",
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
             "Content-Type": "application/json",
         },
         method="POST",
@@ -79,14 +79,20 @@ def generate_reply():
         app.logger.error("AI provider returned an unexpected response.")
         return jsonify(error="The reply service returned an invalid response. Please try again."), 502
 
-    choices = provider_result.get("choices")
-    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
-        app.logger.error("AI provider response did not contain a reply.")
+    content = provider_result.get("content")
+    if not isinstance(content, list):
+        app.logger.error("AI provider response did not contain reply content.")
         return jsonify(error="The reply service returned an empty response. Please try again."), 502
 
-    message = choices[0].get("message", {})
-    reply = message.get("content") if isinstance(message, dict) else None
-    if not isinstance(reply, str) or not reply.strip():
+    reply = "\n".join(
+        block["text"]
+        for block in content
+        if isinstance(block, dict)
+        and block.get("type") == "text"
+        and isinstance(block.get("text"), str)
+        and block["text"].strip()
+    )
+    if not reply.strip():
         app.logger.error("AI provider response did not contain reply text.")
         return jsonify(error="The reply service returned an empty response. Please try again."), 502
 

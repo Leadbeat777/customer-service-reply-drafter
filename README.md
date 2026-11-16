@@ -25,36 +25,37 @@ The live URL will be added after the Render service is connected and deployed.
 
 ## Run locally
 
-You need Python 3.10 or later and an OpenAI API key.
+You need Python 3.10 or later and an Anthropic API key.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-$env:OPENAI_API_KEY = "your-key"
+$env:ANTHROPIC_API_KEY = "your-key"
 python app.py
 ```
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000). To use a different model,
-set `OPENAI_MODEL`; it defaults to `gpt-4o-mini`.
+set `ANTHROPIC_MODEL`; it defaults to `claude-haiku-4-5-20251001`.
 
 ## Deploy on Render
 
 The included `render.yaml` configures a Free web service with Gunicorn and
 Render's assigned `PORT`. Connect this repository to Render as a Blueprint,
-then enter `OPENAI_API_KEY` in the Render dashboard when prompted. The model is
-configurable through `OPENAI_MODEL`. Never commit an API key to the repository.
+then enter `ANTHROPIC_API_KEY` in the Render dashboard when prompted. The model
+is configurable through `ANTHROPIC_MODEL`. Never commit an API key to the
+repository.
 
-The reply endpoint sends the complaint text to OpenAI to generate a draft. Do
-not paste payment-card details or other highly sensitive personal information.
-Review each response for accuracy and consistency with your business policy
-before sending.
+The reply endpoint sends the complaint text to Anthropic to generate a draft.
+Do not paste payment-card details or other highly sensitive personal
+information. Review each response for accuracy and consistency with your
+business policy before sending.
 
 ## Branded client version
 
 An indicative price for a branded setup, business-specific wording, and
 deployment is **KES 25,000 once**. Basic hosting checks and support are
-**KES 4,000 per month**. OpenAI usage is billed separately at cost and depends
-on how many replies the business generates.
+**KES 4,000 per month**. Anthropic usage is billed separately at cost and
+depends on how many replies the business generates.
 
 Maintained by **Leadbeat777**.
