@@ -9,6 +9,6 @@ services:
     autoDeploy: true
     envVars:
       - key: ANTHROPIC_API_KEY
-        sync: false
+        sync: true
       - key: ANTHROPIC_MODEL
         value: claude-haiku-4-5-20251001
